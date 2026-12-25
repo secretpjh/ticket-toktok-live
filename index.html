@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>티켓톡톡 LIVE | 서울 키즈 공연 실시간 잔여석</title>
+  <meta name="description" content="서울 키즈 공연 공식 예매처 공개 잔여석과 취소표 변동을 한 시간마다 자동 갱신해 보여 주는 알림판">
+  <style>
+    :root {
+      --bg: #faf9f7;
+      --surface: #ffffff;
+      --ink: #1e1e24;
+      --muted: #666670;
+      --line: #eae6e1;
+      --coral: #ff5a5f;
+      --coral-soft: #fff1f1;
+      --amber: #b45309;
+      --amber-soft: #fef3c7;
+      --green: #047857;
+      --green-soft: #ecfdf5;
+      --gray-soft: #f2f1ef;
+      --radius: 16px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #141418;
+        --surface: #1e1e24;
+        --ink: #f4f4f6;
+        --muted: #a1a1aa;
+        --line: #2d2d35;
+        --coral: #ff6b70;
+        --coral-soft: #3a1d20;
+        --amber: #fbbf24;
+        --amber-soft: #33270d;
+        --green: #34d399;
+        --green-soft: #0f2c22;
+        --gray-soft: #27272f;
+      }
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 20px 16px calc(32px + env(safe-area-inset-bottom));
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--coral);
+      box-shadow: 0 0 0 5px var(--coral-soft);
+      flex: 0 0 auto;
+    }
+    h1 {
+      margin: 0;
+      font-family: Jua, Pretendard, sans-serif;
+      font-size: 26px;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+    }
+    .updated {
+      font-size: 12px;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 6px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .alert-box {
+      background: var(--coral-soft);
+      border: 1px solid color-mix(in srgb, var(--coral) 28%, transparent);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+    .alert-title {
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--coral);
+      margin-bottom: 8px;
+    }
+    .alert-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 14px;
+      line-height: 1.55;
+    }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 14px;
+      scrollbar-width: none;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 600;
+      padding: 10px 14px;
+      border-radius: 999px;
+      white-space: nowrap;
+      cursor: pointer;
+      min-height: 44px;
+    }
+    .tab.active {
+      background: var(--ink);
+      color: var(--surface);
+      border-color: var(--ink);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    @media (min-width: 720px) {
+      .grid { grid-template-columns: 1fr 1fr; }
+      .grid .show-card.wide { grid-column: 1 / -1; }
+    }
+    .show-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px;
+      min-width: 0;
+    }
+    .show-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .show-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin: 0 0 4px;
+      letter-spacing: -0.02em;
+    }
+    .show-meta {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .book-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      background: var(--coral);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 10px 14px;
+      border-radius: 12px;
+      white-space: nowrap;
+      min-height: 44px;
+    }
+    .rows {
+      border-top: 1px solid var(--line);
+    }
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 14px;
+    }
+    .row:last-child { border-bottom: 0; padding-bottom: 0; }
+    .when {
+      font-weight: 600;
+    }
+    .grade {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .badge {
+      font-size: 13px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .b-sold { background: var(--gray-soft); color: var(--muted); }
+    .b-low { background: var(--coral-soft); color: var(--coral); }
+    .b-up { background: var(--amber-soft); color: var(--amber); }
+    .b-ok { background: var(--green-soft); color: var(--green); }
+    .footer-cta {
+      margin-top: 20px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px;
+      text-align: center;
+    }
+    .footer-cta p {
+      margin: 0 0 12px;
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .kakao-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      max-width: 360px;
+      min-height: 48px;
+      background: #fee500;
+      color: #191919;
+      font-weight: 700;
+      font-size: 15px;
+      text-decoration: none;
+      border-radius: 12px;
+    }
+    .note {
+      margin-top: 12px;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.5;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <span class="dot" aria-hidden="true"></span>
+        <h1>티켓톡톡 LIVE</h1>
+      </div>
+      <div class="updated" id="updated-at"></div>
+    </header>
+
+    <section class="alert-box">
+      <div class="alert-title">방금 잡힌 취소표 · 변동</div>
+      <ul class="alert-list" id="alert-list"></ul>
+    </section>
+
+    <div class="tabs" id="tabs"></div>
+    <main class="grid" id="grid"></main>
+
+    <section class="footer-cta">
+      <p>대박 취소표·주간 TOP5 요약만 조용히 받아 보세요.<br>광고·잡담 없는 방장 전용 공지방이에요.</p>
+      <a class="kakao-btn" href="https://open.kakao.com/o/gI0SsY2i" target="_blank" rel="noopener noreferrer">카톡 무료 공지방 입장하기</a>
+      <div class="note">공식 예매처 공개 잔여석 기준(매 1시간 자동 갱신 · 08~22시)이며, 결제 시점에 매진될 수 있습니다.<br>대리예매·웃돈 리셀은 하지 않으며 공식 예매 링크만 안내합니다.</div>
+    </section>
+  </div>
+
+  <script>
+    const UPDATED_AT = "12/25(금) 18:42 기준";
+    const RECENT_EVENTS = [
+      { text: "한글용사 아이야 12/26(토) 16:30 VIP석(1층) 43 → 45석 (+2석 취소표)" },
+      { text: "오즈의 크리스마스 12/26(토) 11:40 전석 3 → 4매 (+1매 추가)" },
+      { text: "오즈의 크리스마스 12/29(화) 11:30 전석 4 → 1매 (매진 임박)" }
+    ];
+
+    const SHOWS = [
+      {
+        id: "oz",
+        title: "오즈의 크리스마스",
+        meta: "송파어린이문화회관 · 네이버 예약",
+        url: "https://booking.naver.com/booking/12/bizes/1235604",
+        btnLabel: "네이버 예매",
+        rows: [
+          { when: "12/26(토) 11:40", grade: "전석", remain: 4, tag: "+1 취소표" },
+          { when: "12/29(화) 10:00", grade: "전석", remain: 0 },
+          { when: "12/29(화) 11:30", grade: "전석", remain: 1, tag: "매진 임박" },
+          { when: "12/29(화) 13:10", grade: "전석", remain: 70 },
+          { when: "12/31(목) 10:00", grade: "전석", remain: 0 },
+          { when: "12/31(목) 11:30", grade: "전석", remain: 1, tag: "매진 임박" }
+        ]
+      },
+      {
+        id: "aiya",
+        title: "한글용사 아이야 라이브ver.",
+        meta: "마포 · NOL 티켓 단독",
+        url: "https://nol.yanolja.com/ticket/products/26015241",
+        btnLabel: "NOL 예매",
+        rows: [
+          { when: "12/25(금) 11:00", grade: "VIP석(1층)", remain: 4 },
+          { when: "12/25(금) 11:00", grade: "R석(2층)", remain: 31 },
+          { when: "12/25(금) 14:00", grade: "VIP석(1층)", remain: 7 },
+          { when: "12/25(금) 14:00", grade: "R석(2층)", remain: 31 },
+          { when: "12/25(금) 16:30", grade: "VIP석(1층)", remain: 6 },
+          { when: "12/25(금) 16:30", grade: "R석(2층)", remain: 49 },
+          { when: "12/26(토) 11:00", grade: "VIP석(1층)", remain: 19 },
+          { when: "12/26(토) 11:00", grade: "R석(2층)", remain: 95 },
+          { when: "12/26(토) 14:00", grade: "VIP석(1층)", remain: 35 },
+          { when: "12/26(토) 14:00", grade: "R석(2층)", remain: 95 },
+          { when: "12/26(토) 16:30", grade: "VIP석(1층)", remain: 45, tag: "+2 취소표" },
+          { when: "12/26(토) 16:30", grade: "R석(2층)", remain: 95 }
+        ]
+      },
+      {
+        id: "hachu",
+        title: "사랑의 하츄핑: 고래보석의 전설",
+        meta: "올림픽공원 · NOL 티켓",
+        url: "https://nol.yanolja.com/ticket/products/26016146",
+        btnLabel: "NOL 예매",
+        wide: true,
+        rows: [
+          { when: "1/9(토) 14:00", grade: "VIP석", remain: 60 },
+          { when: "1/9(토) 14:00", grade: "R석", remain: 88 },
+          { when: "1/9(토) 14:00", grade: "S석", remain: 218 },
+          { when: "1/9(토) 16:30", grade: "VIP석", remain: 77 },
+          { when: "1/9(토) 16:30", grade: "R석", remain: 96 },
+          { when: "1/9(토) 16:30", grade: "S석", remain: 218 },
+          { when: "1/10(일) 11:00", grade: "VIP석", remain: 80 },
+          { when: "1/10(일) 11:00", grade: "R석", remain: 96 },
+          { when: "1/10(일) 11:00", grade: "S석", remain: 220 },
+          { when: "1/10(일) 14:00", grade: "VIP석", remain: 81 },
+          { when: "1/10(일) 14:00", grade: "R석", remain: 90 },
+          { when: "1/10(일) 14:00", grade: "S석", remain: 220 },
+          { when: "1/10(일) 16:30", grade: "VIP석", remain: 110 },
+          { when: "1/10(일) 16:30", grade: "R석", remain: 94 },
+          { when: "1/10(일) 16:30", grade: "S석", remain: 220 }
+        ]
+      }
+    ];
+
+    document.getElementById("updated-at").textContent = UPDATED_AT;
+    const alertList = document.getElementById("alert-list");
+    RECENT_EVENTS.forEach(ev => {
+      const li = document.createElement("li");
+      li.textContent = ev.text;
+      alertList.appendChild(li);
+    });
+
+    let active = sessionStorage.getItem("tt_tab") || "all";
+    const tabsEl = document.getElementById("tabs");
+    const gridEl = document.getElementById("grid");
+
+    function badgeInfo(r) {
+      if (r.tag && r.tag.includes("취소표")) return { cls: "b-up", text: `${r.remain}석 · ${r.tag}` };
+      if (r.remain === 0) return { cls: "b-sold", text: "매진" };
+      if (r.remain <= 5) return { cls: "b-low", text: `${r.remain}석 임박` };
+      return { cls: "b-ok", text: `${r.remain}석 여유` };
+    }
+
+    function render() {
+      tabsEl.innerHTML = "";
+      const items = [{ id: "all", label: "전체 (3)" }].concat(SHOWS.map(s => ({ id: s.id, label: s.title.split(":")[0] })));
+      items.forEach(it => {
+        const b = document.createElement("button");
+        b.className = "tab" + (active === it.id ? " active" : "");
+        b.textContent = it.label;
+        b.onclick = () => {
+          active = it.id;
+          sessionStorage.setItem("tt_tab", active);
+          render();
+        };
+        tabsEl.appendChild(b);
+      });
+
+      gridEl.innerHTML = "";
+      SHOWS.filter(s => active === "all" || s.id === active).forEach(s => {
+        const card = document.createElement("section");
+        card.className = "show-card" + (s.wide && active === "all" ? " wide" : "");
+        card.innerHTML = `
+          <div class="show-head">
+            <div>
+              <h2 class="show-title">${s.title}</h2>
+              <div class="show-meta">${s.meta}</div>
+            </div>
+            <a class="book-btn" href="${s.url}" target="_blank" rel="noopener noreferrer">${s.btnLabel}</a>
+          </div>
+          <div class="rows">
+            ${s.rows.map(r => {
+              const b = badgeInfo(r);
+              return `<div class="row"><div><div class="when">${r.when}</div><div class="grade">${r.grade}</div></div><span class="badge ${b.cls}">${b.text}</span></div>`;
+            }).join("")}
+          </div>
+        `;
+        gridEl.appendChild(card);
+      });
+    }
+    render();
+  </script>
+</body>
+</html>
