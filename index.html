@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>티켓톡톡 LIVE | 서울 키즈 공연 실시간 잔여석</title>
-  <meta name="description" content="서울 키즈 공연 공식 예매처 공개 잔여석과 취소표 변동을 한 시간마다 자동 갱신해 보여 주는 알림판">
+  <title>티켓톡톡 LIVE | 서울 키즈 공연 TOP 8 · 실시간 잔여석</title>
+  <meta name="description" content="서울 인기 키즈 공연·전시 TOP 8 추천과 공식 예매처 공개 잔여석·취소표 변동을 한 화면에서 보여 주는 알림판">
   <style>
     :root {
       --bg: #faf9f7;
@@ -18,6 +18,10 @@
       --amber-soft: #fef3c7;
       --green: #047857;
       --green-soft: #ecfdf5;
+      --blue: #1d4ed8;
+      --blue-soft: #e0ecff;
+      --pink: #be185d;
+      --pink-soft: #fce7f3;
       --gray-soft: #f2f1ef;
       --radius: 16px;
     }
@@ -34,6 +38,10 @@
         --amber-soft: #33270d;
         --green: #34d399;
         --green-soft: #0f2c22;
+        --blue: #93c5fd;
+        --blue-soft: #172554;
+        --pink: #f9a8d4;
+        --pink-soft: #3b0d27;
         --gray-soft: #27272f;
       }
     }
@@ -53,19 +61,21 @@
     }
     header {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: space-between;
       gap: 12px;
       margin-bottom: 16px;
     }
     .brand {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       gap: 10px;
+      min-width: 0;
     }
     .dot {
       width: 10px;
       height: 10px;
+      margin-top: 10px;
       border-radius: 50%;
       background: var(--coral);
       box-shadow: 0 0 0 5px var(--coral-soft);
@@ -77,6 +87,14 @@
       font-size: 26px;
       font-weight: 400;
       letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+    .subtitle {
+      margin: 3px 0 0;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: -0.01em;
     }
     .updated {
       font-size: 12px;
@@ -86,6 +104,7 @@
       padding: 6px 10px;
       border-radius: 999px;
       white-space: nowrap;
+      flex: 0 0 auto;
     }
     .alert-box {
       background: var(--coral-soft);
@@ -111,7 +130,7 @@
       gap: 8px;
       overflow-x: auto;
       padding-bottom: 6px;
-      margin-bottom: 14px;
+      margin-bottom: 8px;
       scrollbar-width: none;
     }
     .tabs::-webkit-scrollbar { display: none; }
@@ -132,14 +151,39 @@
       color: var(--surface);
       border-color: var(--ink);
     }
+    .chips {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 14px;
+      scrollbar-width: none;
+    }
+    .chips::-webkit-scrollbar { display: none; }
+    .chip {
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+      cursor: pointer;
+      min-height: 44px;
+    }
+    .chip.active {
+      background: var(--coral-soft);
+      color: var(--coral);
+      border-color: color-mix(in srgb, var(--coral) 40%, transparent);
+    }
     .grid {
       display: grid;
       grid-template-columns: 1fr;
       gap: 14px;
     }
     @media (min-width: 720px) {
-      .grid { grid-template-columns: 1fr 1fr; }
-      .grid .show-card.wide { grid-column: 1 / -1; }
+      .grid { grid-template-columns: 1fr 1fr; align-items: start; }
     }
     .show-card {
       background: var(--surface);
@@ -153,17 +197,55 @@
       justify-content: space-between;
       align-items: flex-start;
       gap: 10px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
+    .show-main { min-width: 0; }
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+      line-height: 1.3;
+    }
+    .p-live { background: var(--coral-soft); color: var(--coral); }
+    .p-live::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--coral);
+      margin-right: 5px;
+      animation: tt-pulse 1.6s ease-in-out infinite;
+    }
+    @keyframes tt-pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.25; }
+    }
+    .p-soon { background: var(--blue-soft); color: var(--blue); }
+    .p-hot { background: var(--pink-soft); color: var(--pink); }
+    .p-close { background: var(--amber-soft); color: var(--amber); }
+    .p-local { background: var(--green-soft); color: var(--green); }
+    .p-age { background: var(--gray-soft); color: var(--muted); font-weight: 600; }
     .show-title {
       font-size: 18px;
       font-weight: 700;
       margin: 0 0 4px;
       letter-spacing: -0.02em;
+      line-height: 1.3;
     }
     .show-meta {
       font-size: 13px;
       color: var(--muted);
+      line-height: 1.4;
     }
     .book-btn {
       display: inline-flex;
@@ -178,10 +260,40 @@
       border-radius: 12px;
       white-space: nowrap;
       min-height: 44px;
+      flex: 0 0 auto;
     }
-    .rows {
+    .facts {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 3px 10px;
+      margin: 0;
+      padding: 10px 12px;
+      background: var(--bg);
+      border-radius: 12px;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+    .facts dt { color: var(--muted); }
+    .facts dd { margin: 0; font-weight: 600; }
+    .point {
+      margin: 10px 0 0;
+      font-size: 13.5px;
+      line-height: 1.5;
+    }
+    .seat-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-top: 14px;
+      padding-top: 12px;
       border-top: 1px solid var(--line);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--muted);
     }
+    .asof { font-weight: 500; font-size: 11.5px; }
+    .rows { margin-top: 2px; }
     .row {
       display: flex;
       align-items: center;
@@ -192,14 +304,8 @@
       font-size: 14px;
     }
     .row:last-child { border-bottom: 0; padding-bottom: 0; }
-    .when {
-      font-weight: 600;
-    }
-    .grade {
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 2px;
-    }
+    .when { font-weight: 600; }
+    .grade { font-size: 12px; color: var(--muted); margin-top: 2px; }
     .badge {
       font-size: 13px;
       font-weight: 700;
@@ -211,6 +317,22 @@
     .b-low { background: var(--coral-soft); color: var(--coral); }
     .b-up { background: var(--amber-soft); color: var(--amber); }
     .b-ok { background: var(--green-soft); color: var(--green); }
+    .row-note {
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .confirm {
+      margin-top: 14px;
+      padding: 12px 14px;
+      background: var(--bg);
+      border: 1px dashed var(--line);
+      border-radius: 12px;
+    }
+    .confirm-label { font-size: 12px; font-weight: 700; color: var(--muted); }
+    .confirm-value { margin-top: 3px; font-size: 15px; font-weight: 700; }
+    .confirm-detail { margin-top: 4px; font-size: 12.5px; color: var(--muted); line-height: 1.45; }
     .footer-cta {
       margin-top: 20px;
       background: var(--surface);
@@ -253,41 +375,56 @@
     <header>
       <div class="brand">
         <span class="dot" aria-hidden="true"></span>
-        <h1>티켓톡톡 LIVE</h1>
+        <div>
+          <h1>티켓톡톡 LIVE</h1>
+          <p class="subtitle">서울 인기 키즈 공연 추천 &amp; 실시간 잔여석</p>
+        </div>
       </div>
       <div class="updated" id="updated-at"></div>
     </header>
 
     <section class="alert-box">
-      <div class="alert-title">방금 잡힌 취소표 · 변동</div>
+      <div class="alert-title">방금 잡힌 취소표 · 이번 주 놓치면 아쉬운 회차</div>
       <ul class="alert-list" id="alert-list"></ul>
     </section>
 
-    <div class="tabs" id="tabs"></div>
+    <div class="tabs" id="tabs" role="tablist" aria-label="공연 분류"></div>
+    <div class="chips" id="chips" aria-label="작품별 보기"></div>
     <main class="grid" id="grid"></main>
 
     <section class="footer-cta">
-      <p>대박 취소표·주간 TOP5 요약만 조용히 받아 보세요.<br>광고·잡담 없는 방장 전용 공지방이에요.</p>
+      <p>대박 취소표·주간 TOP 8 요약만 조용히 받아 보세요.<br>광고·잡담 없는 방장 전용 공지방이에요.</p>
       <a class="kakao-btn" href="https://open.kakao.com/o/gI0SsY2i" target="_blank" rel="noopener noreferrer">카톡 무료 공지방 입장하기</a>
-      <div class="note">공식 예매처 공개 잔여석 기준(매 1시간 자동 갱신 · 08~22시)이며, 결제 시점에 매진될 수 있습니다.<br>대리예매·웃돈 리셀은 하지 않으며 공식 예매 링크만 안내합니다.</div>
+      <div class="note">공식 예매처 공개 잔여석 기준(실시간 감시 3작품은 12/25 19:48 자동 점검, 인기 추천 잔여석은 12/25 20:45~20:56 실측)이며, 결제 시점에 매진될 수 있습니다.<br>대리예매·웃돈 리셀은 하지 않으며 공식 예매 링크만 안내합니다.</div>
     </section>
   </div>
 
   <script>
-    const UPDATED_AT = "12/25(금) 18:42 기준";
+    const UPDATED_AT = "12/25(금) 20:56 기준";
     const RECENT_EVENTS = [
       { text: "한글용사 아이야 12/26(토) 16:30 VIP석(1층) 43 → 45석 (+2석 취소표)" },
       { text: "오즈의 크리스마스 12/26(토) 11:40 전석 3 → 4매 (+1매 추가)" },
-      { text: "오즈의 크리스마스 12/29(화) 11:30 전석 4 → 1매 (매진 임박)" }
+      { text: "오즈의 크리스마스 12/29(화) 11:30 전석 4 → 1매 (매진 임박)" },
+      { text: "알사탕 12/30(수) 11:00 2석 · 12/29(화) 11:00 4석 — 매진 임박" },
+      { text: "도깨비 호랑이 1/16(토) 11:40 128석 — 1/5 개막 전 예매 중" },
+      { text: "넘버블록스 시즌2 1/9(토) 11:00 VIP 33석 — 1/8 개막" }
     ];
 
     const SHOWS = [
       {
         id: "oz",
+        group: "live",
+        short: "오즈의 크리스마스",
         title: "오즈의 크리스마스",
-        meta: "송파어린이문화회관 · 네이버 예약",
+        meta: "송파어린이문화회관 아이소리홀 · 네이버 예약",
+        age: "30개월~초2",
+        period: "2026.11.4 ~ 12.31",
+        price: "아동 14,000원 / 성인 8,000원",
+        point: "오금역 송파어린이문화회관 — 12/31 종연, 1~4석짜리 막차 취소표가 자주 풀려요.",
+        badges: [ { k: "live", t: "LIVE 취소표" } ],
         url: "https://booking.naver.com/booking/12/bizes/1235604",
         btnLabel: "네이버 예매",
+        asof: "12/25 19:48 자동 점검",
         rows: [
           { when: "12/26(토) 11:40", grade: "전석", remain: 4, tag: "+1 취소표" },
           { when: "12/29(화) 10:00", grade: "전석", remain: 0 },
@@ -299,32 +436,41 @@
       },
       {
         id: "aiya",
+        group: "live",
+        short: "한글용사 아이야",
         title: "한글용사 아이야 라이브ver.",
-        meta: "마포 · NOL 티켓 단독",
+        meta: "마포 NOL씨어터 합정 · NOL 티켓 단독",
+        age: "24개월+",
+        period: "2026.12.24 ~ 2027.1.10",
+        price: "VIP석 70,000원 / R석 50,000원",
+        point: "개막 2일 차 · 1/10까지! 424석 소극장이라 1층 VIP석은 20석 안쪽으로 남아 있어요.",
+        badges: [ { k: "live", t: "LIVE 취소표" } ],
         url: "https://nol.yanolja.com/ticket/products/26015241",
         btnLabel: "NOL 예매",
+        asof: "12/25 19:48 자동 점검",
         rows: [
-          { when: "12/25(금) 11:00", grade: "VIP석(1층)", remain: 4 },
-          { when: "12/25(금) 11:00", grade: "R석(2층)", remain: 31 },
-          { when: "12/25(금) 14:00", grade: "VIP석(1층)", remain: 7 },
-          { when: "12/25(금) 14:00", grade: "R석(2층)", remain: 31 },
-          { when: "12/25(금) 16:30", grade: "VIP석(1층)", remain: 6 },
-          { when: "12/25(금) 16:30", grade: "R석(2층)", remain: 49 },
           { when: "12/26(토) 11:00", grade: "VIP석(1층)", remain: 19 },
           { when: "12/26(토) 11:00", grade: "R석(2층)", remain: 95 },
-          { when: "12/26(토) 14:00", grade: "VIP석(1층)", remain: 35 },
-          { when: "12/26(토) 14:00", grade: "R석(2층)", remain: 95 },
+          { when: "12/26(토) 14:00", grade: "VIP석(1층)", remain: 33 },
+          { when: "12/26(토) 14:00", grade: "R석(2층)", remain: 93 },
           { when: "12/26(토) 16:30", grade: "VIP석(1층)", remain: 45, tag: "+2 취소표" },
           { when: "12/26(토) 16:30", grade: "R석(2층)", remain: 95 }
         ]
       },
       {
         id: "hachu",
+        group: "live",
+        short: "사랑의 하츄핑",
         title: "사랑의 하츄핑: 고래보석의 전설",
-        meta: "올림픽공원 · NOL 티켓",
+        meta: "올림픽공원 우리금융아트홀 · NOL 티켓",
+        age: "24개월+",
+        period: "2027.1.9 ~ 3.1",
+        price: "VIP 80,000원 / R 70,000원 / S 50,000원",
+        point: "1/9 개막 주말 회차 — 1,184석 대형 공연장이라 등급별 잔여가 넉넉한 편이에요.",
+        badges: [ { k: "live", t: "LIVE 취소표" }, { k: "soon", t: "1/9 개막" } ],
         url: "https://nol.yanolja.com/ticket/products/26016146",
         btnLabel: "NOL 예매",
-        wide: true,
+        asof: "12/25 19:48 자동 점검",
         rows: [
           { when: "1/9(토) 14:00", grade: "VIP석", remain: 60 },
           { when: "1/9(토) 14:00", grade: "R석", remain: 88 },
@@ -342,6 +488,138 @@
           { when: "1/10(일) 16:30", grade: "R석", remain: 94 },
           { when: "1/10(일) 16:30", grade: "S석", remain: 220 }
         ]
+      },
+      {
+        id: "dokkaebi",
+        group: "rec",
+        short: "도깨비 호랑이",
+        title: "도깨비 호랑이",
+        meta: "송파어린이문화회관 아이소리홀 · 네이버 예약",
+        age: "30개월~초등 2학년",
+        period: "2027.1.5 ~ 2.27 (월·일 공연 없음)",
+        price: "아동 14,000원 / 성인 8,000원",
+        point: "오즈의 크리스마스 후속! 떡 좋아하는 호랑이·해와 달 오누이·도깨비가 노래와 놀이로 풀어내는 참여형 전래동화 마당극(50분).",
+        badges: [ { k: "soon", t: "곧 개막" }, { k: "hot", t: "오즈 후속" } ],
+        url: "https://booking.naver.com/booking/12/bizes/1421264",
+        btnLabel: "네이버 예매",
+        asof: "12/25 20:45 기준",
+        rowNote: "1/5~1/9 개막 주 회차는 아직 잔여석이 잡히지 않아 예매처에서 확인해 주세요.",
+        rows: [
+          { when: "1/13(수) 10:00", grade: "전석", remain: 47 },
+          { when: "1/13(수) 11:30", grade: "전석", remain: 116 },
+          { when: "1/14(목) 10:00", grade: "전석", remain: 140 },
+          { when: "1/14(목) 11:30", grade: "전석", remain: 51 },
+          { when: "1/15(금) 10:00", grade: "전석", remain: 50 },
+          { when: "1/15(금) 11:30", grade: "전석", remain: 140 },
+          { when: "1/16(토) 11:40", grade: "전석", remain: 128 }
+        ]
+      },
+      {
+        id: "somaek",
+        group: "rec",
+        short: "소맥거핀",
+        title: "소맥거핀: 찰칵! 세계여행",
+        meta: "서울어린이대공원 아트센터 (광진) · NOL 티켓",
+        age: "24개월+",
+        period: "2026.12.12 ~ 2027.3.1 (월 공연 없음)",
+        price: "소맥이석 66,000원 (할인 적용 시 3만원대)",
+        point: "유튜브 구독자 1,000만 '소맥거핀' 원작 — 관객과 함께 떠나는 60분 참여형 세계여행 뮤지컬. 12/29 3차 티켓오픈.",
+        badges: [ { k: "hot", t: "인기" }, { k: "soon", t: "12/29 3차 티켓오픈" } ],
+        url: "https://nol.yanolja.com/ticket/products/26013954",
+        btnLabel: "NOL 예매",
+        asof: "12/25 20:55 기준",
+        rowNote: "NOL 실측 잔여석(소맥이석 단일 등급) · 12/29 3차 티켓오픈(2027년 2~3월 회차).",
+        rows: [
+          { when: "12/26(토) 11:00", grade: "소맥이석", remain: 148 },
+          { when: "12/26(토) 14:00", grade: "소맥이석", remain: 147 },
+          { when: "12/26(토) 16:00", grade: "소맥이석", remain: 159 },
+          { when: "12/27(일) 11:00", grade: "소맥이석", remain: 149 },
+          { when: "12/27(일) 14:00", grade: "소맥이석", remain: 135 },
+          { when: "12/27(일) 16:00", grade: "소맥이석", remain: 154 }
+        ]
+      },
+      {
+        id: "alsatang",
+        group: "rec",
+        short: "알사탕",
+        title: "알사탕 (서울숲)",
+        meta: "서울숲 씨어터 1관 (성수) · NOL 티켓",
+        age: "12개월+",
+        period: "2026.9.4 ~ 2027.3.1",
+        price: "동동이석 66,000원",
+        point: "백희나 원작 베스트셀러 그림책을 244석 소극장에서 옮긴 뮤지컬 — 리뷰 4.8점, 5세도 무리 없이 본다는 후기.",
+        badges: [ { k: "close", t: "마감 임박" }, { k: "hot", t: "인기" } ],
+        url: "https://nol.yanolja.com/ticket/products/26010372",
+        btnLabel: "NOL 예매",
+        asof: "12/25 20:45 기준",
+        rows: [
+          { when: "12/26(토) 11:00", grade: "동동이석", remain: 79 },
+          { when: "12/26(토) 13:30", grade: "동동이석", remain: 77 },
+          { when: "12/26(토) 15:30", grade: "동동이석", remain: 90 },
+          { when: "12/27(일) 11:00", grade: "동동이석", remain: 83 },
+          { when: "12/27(일) 13:30", grade: "동동이석", remain: 90 },
+          { when: "12/29(화) 11:00", grade: "동동이석", remain: 4, tag: "매진 임박" },
+          { when: "12/30(수) 11:00", grade: "동동이석", remain: 2, tag: "매진 임박" },
+          { when: "12/31(목) 11:00", grade: "동동이석", remain: 79 },
+          { when: "12/31(목) 13:30", grade: "동동이석", remain: 86 }
+        ]
+      },
+      {
+        id: "numberblocks",
+        group: "rec",
+        short: "넘버블록스",
+        title: "넘버블록스 시즌2: 자이언트 랜드를 찾아서",
+        meta: "국립중앙박물관 극장 용 (용산) · NOL 티켓",
+        age: "24개월+",
+        period: "2027.1.8 ~ 3.1 (월·2/7·2/10 공연 없음)",
+        price: "VIP석 77,000원 / R석 66,000원 / S석 44,000원",
+        point: "시즌1이 2025 아동·가족 뮤지컬 연간 예매율 1위 — BBC 수학 애니메이션을 75분 대형 퍼펫·영상으로. 개막 첫 주말부터 VIP석은 30석 안팎이에요.",
+        badges: [ { k: "soon", t: "곧 개막" }, { k: "hot", t: "주간 8위" } ],
+        url: "https://nol.yanolja.com/ticket/products/26016075",
+        btnLabel: "NOL 예매",
+        asof: "12/25 20:56 기준",
+        rows: [
+          { when: "1/8(금) 11:00", grade: "VIP석", remain: 25 },
+          { when: "1/8(금) 11:00", grade: "R석", remain: 33 },
+          { when: "1/8(금) 11:00", grade: "S석", remain: 81 },
+          { when: "1/8(금) 14:00", grade: "VIP석", remain: 56 },
+          { when: "1/8(금) 14:00", grade: "R석", remain: 52 },
+          { when: "1/8(금) 14:00", grade: "S석", remain: 79 },
+          { when: "1/9(토) 11:00", grade: "VIP석", remain: 33 },
+          { when: "1/9(토) 11:00", grade: "R석", remain: 38 },
+          { when: "1/9(토) 11:00", grade: "S석", remain: 78 },
+          { when: "1/9(토) 14:00", grade: "VIP석", remain: 27 },
+          { when: "1/9(토) 14:00", grade: "R석", remain: 30 },
+          { when: "1/9(토) 14:00", grade: "S석", remain: 78 },
+          { when: "1/9(토) 16:30", grade: "VIP석", remain: 47 },
+          { when: "1/9(토) 16:30", grade: "R석", remain: 45 },
+          { when: "1/9(토) 16:30", grade: "S석", remain: 78 },
+          { when: "1/10(일) 11:00", grade: "VIP석", remain: 41 },
+          { when: "1/10(일) 11:00", grade: "R석", remain: 35 },
+          { when: "1/10(일) 11:00", grade: "S석", remain: 79 },
+          { when: "1/10(일) 14:00", grade: "VIP석", remain: 46 },
+          { when: "1/10(일) 14:00", grade: "R석", remain: 43 },
+          { when: "1/10(일) 14:00", grade: "S석", remain: 79 },
+          { when: "1/10(일) 16:30", grade: "VIP석", remain: 58 },
+          { when: "1/10(일) 16:30", grade: "R석", remain: 60 },
+          { when: "1/10(일) 16:30", grade: "S석", remain: 78 }
+        ]
+      },
+      {
+        id: "bread",
+        group: "rec",
+        short: "브레드 이발소",
+        title: "브레드 이발소: 미래놀이터",
+        meta: "강동아트센터 아트랑 (고덕역) · NOL 티켓",
+        age: "전체 관람가",
+        period: "2027.1.8 ~ 2.28 (월 휴관 · 2/7 설 휴관)",
+        price: "어린이 20,000원 / 성인·청소년 15,000원 (36개월 미만 무료)",
+        point: "우리 동네 강동아트센터! 브레드 이발소 세계관에 로봇 대결·드론 체험·쿠킹클래스까지 즐기는 120분 체험전.",
+        badges: [ { k: "soon", t: "곧 개막" }, { k: "local", t: "강동구" } ],
+        url: "https://nol.yanolja.com/ticket/products/26017980",
+        btnLabel: "NOL 예매",
+        seatNote: "예매처 확인",
+        seatDetail: "상시상품(날짜·회차 선택 없음)이라 회차별 취소표는 없어요. 방문일을 정해 NOL에서 바로 예매하면 됩니다."
       }
     ];
 
@@ -353,51 +631,103 @@
       alertList.appendChild(li);
     });
 
-    let active = sessionStorage.getItem("tt_tab") || "all";
+    const GROUPS = [
+      { id: "all", label: "전체 (" + SHOWS.length + ")" },
+      { id: "live", label: "실시간 감시 (" + SHOWS.filter(s => s.group === "live").length + ")" },
+      { id: "rec", label: "인기 추천 (" + SHOWS.filter(s => s.group === "rec").length + ")" }
+    ];
+
+    let activeGroup = sessionStorage.getItem("tt_group") || "all";
+    let activeShow = sessionStorage.getItem("tt_show") || "";
     const tabsEl = document.getElementById("tabs");
+    const chipsEl = document.getElementById("chips");
     const gridEl = document.getElementById("grid");
 
     function badgeInfo(r) {
-      if (r.tag && r.tag.includes("취소표")) return { cls: "b-up", text: `${r.remain}석 · ${r.tag}` };
+      if (r.tag && r.tag.includes("취소표")) return { cls: "b-up", text: r.remain + "석 · " + r.tag };
       if (r.remain === 0) return { cls: "b-sold", text: "매진" };
-      if (r.remain <= 5) return { cls: "b-low", text: `${r.remain}석 임박` };
-      return { cls: "b-ok", text: `${r.remain}석 여유` };
+      if (r.tag) return { cls: "b-low", text: r.remain + "석 · " + r.tag };
+      if (r.remain <= 5) return { cls: "b-low", text: r.remain + "석 임박" };
+      return { cls: "b-ok", text: r.remain + "석 여유" };
     }
 
     function render() {
       tabsEl.innerHTML = "";
-      const items = [{ id: "all", label: "전체 (3)" }].concat(SHOWS.map(s => ({ id: s.id, label: s.title.split(":")[0] })));
-      items.forEach(it => {
+      GROUPS.forEach(g => {
         const b = document.createElement("button");
-        b.className = "tab" + (active === it.id ? " active" : "");
-        b.textContent = it.label;
+        b.type = "button";
+        b.className = "tab" + (activeGroup === g.id && !activeShow ? " active" : "");
+        b.textContent = g.label;
         b.onclick = () => {
-          active = it.id;
-          sessionStorage.setItem("tt_tab", active);
+          activeGroup = g.id;
+          activeShow = "";
+          sessionStorage.setItem("tt_group", activeGroup);
+          sessionStorage.removeItem("tt_show");
           render();
         };
         tabsEl.appendChild(b);
       });
 
+      chipsEl.innerHTML = "";
+      SHOWS.forEach(s => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "chip" + (activeShow === s.id ? " active" : "");
+        b.textContent = s.short;
+        b.onclick = () => {
+          if (activeShow === s.id) {
+            activeShow = "";
+            sessionStorage.removeItem("tt_show");
+          } else {
+            activeShow = s.id;
+            activeGroup = s.group === "live" ? "live" : "rec";
+            sessionStorage.setItem("tt_group", activeGroup);
+            sessionStorage.setItem("tt_show", activeShow);
+          }
+          render();
+        };
+        chipsEl.appendChild(b);
+      });
+
       gridEl.innerHTML = "";
-      SHOWS.filter(s => active === "all" || s.id === active).forEach(s => {
+      const list = SHOWS.filter(s => {
+        if (activeShow) return s.id === activeShow;
+        if (activeGroup === "all") return true;
+        return s.group === activeGroup;
+      });
+
+      list.forEach(s => {
         const card = document.createElement("section");
-        card.className = "show-card" + (s.wide && active === "all" ? " wide" : "");
-        card.innerHTML = `
-          <div class="show-head">
-            <div>
-              <h2 class="show-title">${s.title}</h2>
-              <div class="show-meta">${s.meta}</div>
-            </div>
-            <a class="book-btn" href="${s.url}" target="_blank" rel="noopener noreferrer">${s.btnLabel}</a>
-          </div>
-          <div class="rows">
-            ${s.rows.map(r => {
-              const b = badgeInfo(r);
-              return `<div class="row"><div><div class="when">${r.when}</div><div class="grade">${r.grade}</div></div><span class="badge ${b.cls}">${b.text}</span></div>`;
-            }).join("")}
-          </div>
-        `;
+        card.className = "show-card";
+        const seatBlock = s.rows ? (
+          '<div class="seat-head"><span>회차별 잔여석</span><span class="asof">' + (s.asof || "") + '</span></div>' +
+          '<div class="rows">' + s.rows.map(r => {
+            const b = badgeInfo(r);
+            return '<div class="row"><div><div class="when">' + r.when + '</div><div class="grade">' + r.grade + '</div></div><span class="badge ' + b.cls + '">' + b.text + '</span></div>';
+          }).join("") + '</div>' +
+          (s.rowNote ? '<div class="row-note">' + s.rowNote + '</div>' : "")
+        ) : (
+          '<div class="confirm"><div class="confirm-label">실시간 잔여석</div><div class="confirm-value">' + (s.seatNote || "예매처 확인") + '</div>' +
+          (s.seatDetail ? '<div class="confirm-detail">' + s.seatDetail + '</div>' : "") + '</div>'
+        );
+        card.innerHTML =
+          '<div class="show-head">' +
+            '<div class="show-main">' +
+              '<div class="badges">' +
+                s.badges.map(b => '<span class="pill p-' + b.k + '">' + b.t + '</span>').join("") +
+                '<span class="pill p-age">' + s.age + '</span>' +
+              '</div>' +
+              '<h2 class="show-title">' + s.title + '</h2>' +
+              '<div class="show-meta">' + s.meta + '</div>' +
+            '</div>' +
+            '<a class="book-btn" href="' + s.url + '" target="_blank" rel="noopener noreferrer">' + s.btnLabel + '</a>' +
+          '</div>' +
+          '<dl class="facts">' +
+            '<dt>기간</dt><dd>' + s.period + '</dd>' +
+            '<dt>가격</dt><dd>' + s.price + '</dd>' +
+          '</dl>' +
+          '<p class="point">' + s.point + '</p>' +
+          seatBlock;
         gridEl.appendChild(card);
       });
     }
