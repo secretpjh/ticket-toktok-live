@@ -395,15 +395,15 @@
     <section class="footer-cta">
       <p>대박 취소표·주간 TOP 8 요약만 조용히 받아 보세요.<br>광고·잡담 없는 방장 전용 공지방이에요.</p>
       <a class="kakao-btn" href="https://open.kakao.com/o/gI0SsY2i" target="_blank" rel="noopener noreferrer">카톡 무료 공지방 입장하기</a>
-      <div class="note">공식 예매처 공개 잔여석 기준(실시간 감시 3작품은 12/28 19:10 자동 점검, 인기 추천 잔여석은 12/25 20:45~20:56 실측)이며, 결제 시점에 매진될 수 있습니다.<br>대리예매·웃돈 리셀은 하지 않으며 공식 예매 링크만 안내합니다.</div>
+      <div class="note">공식 예매처 공개 잔여석 기준(실시간 감시 3작품은 12/29 10:10 자동 점검, 인기 추천 잔여석은 12/25 20:45~20:56 실측)이며, 결제 시점에 매진될 수 있습니다.<br>대리예매·웃돈 리셀은 하지 않으며 공식 예매 링크만 안내합니다.</div>
     </section>
   </div>
 
   <script>
-    const UPDATED_AT = "12/28(월) 19:10 기준";
+    const UPDATED_AT = "12/29(화) 10:10 기준";
     const RECENT_EVENTS = [
-      { text: "오즈의 크리스마스 12/29(화) 13:10 59→61석(취소표 +2) · 12/29(화) 11:30 3→0석 매진 · 12/31(목) 전 회차 매진" },
-      { text: "사랑의 하츄핑 1/10(일) 16:30 VIP석 112석 · 1/9(토) 16:30 VIP 77석 · S석 217석" },
+      { text: "오즈의 크리스마스 12/29(화) 11:30 7→1석(매진 임박) · 12/29(화) 13:10 28석 · 12/31(목) 전 회차 매진" },
+      { text: "사랑의 하츄핑 1/10(일) 16:30 VIP석 110석 · 1/9(토) 14:00 VIP 58석 · 16:30 VIP 75석" },
       { text: "한글용사 아이야 12/27(일) 11:00 VIP 31석 · 14:00 VIP 35석 · 16:30 VIP 35석" },
       { text: "알사탕 12/30(수) 11:00 2석 · 12/29(화) 11:00 4석 — 매진 임박" },
       { text: "도깨비 호랑이 1/16(토) 11:40 128석 — 1/5 개막 전 예매 중" },
@@ -424,11 +424,11 @@
         badges: [ { k: "live", t: "LIVE 취소표" } ],
         url: "https://booking.naver.com/booking/12/bizes/1235604",
         btnLabel: "네이버 예매",
-        asof: "12/28 19:10 자동 점검",
+        asof: "12/29 10:10 자동 점검",
         rows: [
           { when: "12/29(화) 10:00", grade: "전석", remain: 0 },
-          { when: "12/29(화) 11:30", grade: "전석", remain: 0 },
-          { when: "12/29(화) 13:10", grade: "전석", remain: 61, tag: "취소표 +2" },
+          { when: "12/29(화) 11:30", grade: "전석", remain: 1, tag: "매진 임박" },
+          { when: "12/29(화) 13:10", grade: "전석", remain: 28 },
           { when: "12/31(목) 10:00", grade: "전석", remain: 0 },
           { when: "12/31(목) 11:30", grade: "전석", remain: 0 }
         ]
@@ -469,12 +469,12 @@
         badges: [ { k: "live", t: "LIVE 취소표" }, { k: "soon", t: "1/9 개막" } ],
         url: "https://nol.yanolja.com/ticket/products/26016146",
         btnLabel: "NOL 예매",
-        asof: "12/28 17:10 자동 점검",
+        asof: "12/29 10:10 자동 점검",
         rows: [
-          { when: "1/9(토) 14:00", grade: "VIP석", remain: 60 },
+          { when: "1/9(토) 14:00", grade: "VIP석", remain: 58 },
           { when: "1/9(토) 14:00", grade: "R석", remain: 88 },
           { when: "1/9(토) 14:00", grade: "S석", remain: 218 },
-          { when: "1/9(토) 16:30", grade: "VIP석", remain: 77 },
+          { when: "1/9(토) 16:30", grade: "VIP석", remain: 75 },
           { when: "1/9(토) 16:30", grade: "R석", remain: 96 },
           { when: "1/9(토) 16:30", grade: "S석", remain: 217 },
           { when: "1/10(일) 11:00", grade: "VIP석", remain: 78 },
@@ -483,7 +483,7 @@
           { when: "1/10(일) 14:00", grade: "VIP석", remain: 79 },
           { when: "1/10(일) 14:00", grade: "R석", remain: 90 },
           { when: "1/10(일) 14:00", grade: "S석", remain: 220 },
-          { when: "1/10(일) 16:30", grade: "VIP석", remain: 112 },
+          { when: "1/10(일) 16:30", grade: "VIP석", remain: 110 },
           { when: "1/10(일) 16:30", grade: "R석", remain: 94 },
           { when: "1/10(일) 16:30", grade: "S석", remain: 220 }
         ]
