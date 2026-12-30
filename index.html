@@ -733,5 +733,89 @@
     }
     render();
   </script>
+<!-- ============================================================
+     티켓톡톡 미니 FAQ 질문창 (ticket-toktok-live/index.html 의 </body> 바로 위에 붙여 넣기)
+     - FAQ_URL = Tailscale Funnel 주소(2026-12-31 개통). 주소가 바뀌면 이 한 줄만 수정.
+     - 답변은 textContent 로 넣어 HTML/스크립트가 실행되지 않습니다.
+     - 서버(n8n)가 IP당 1분 5회 제한 · CORS 는 https://secretpjh.github.io 만 허용.
+     ============================================================ -->
+<section id="ttk-faq" aria-label="티켓톡톡 FAQ 질문창">
+  <style>
+    #ttk-faq{max-width:560px;margin:24px auto;padding:16px;border:1px solid #e5e7eb;border-radius:14px;background:#fff;font:15px/1.55 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#111827}
+    #ttk-faq h2{margin:0 0 4px;font-size:17px}
+    #ttk-faq .ttk-sub{margin:0 0 12px;color:#6b7280;font-size:13px}
+    #ttk-faq .ttk-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+    #ttk-faq .ttk-chips button{border:1px solid #d1d5db;background:#f9fafb;border-radius:999px;padding:4px 10px;font-size:13px;cursor:pointer}
+    #ttk-faq form{display:flex;gap:8px}
+    #ttk-faq input{flex:1;min-width:0;padding:10px 12px;border:1px solid #d1d5db;border-radius:10px;font-size:15px}
+    #ttk-faq form button{padding:10px 14px;border:0;border-radius:10px;background:#ef4444;color:#fff;font-weight:600;cursor:pointer}
+    #ttk-faq form button:disabled{opacity:.5;cursor:wait}
+    #ttk-faq .ttk-answer{margin-top:12px;padding:12px;border-radius:10px;background:#f3f4f6;white-space:pre-wrap;word-break:break-word;display:none}
+    #ttk-faq .ttk-answer.ttk-err{background:#fef2f2;color:#991b1b}
+    #ttk-faq .ttk-note{margin:10px 0 0;color:#9ca3af;font-size:12px}
+  </style>
+  <h2>🎟 무엇이든 물어보세요</h2>
+  <p class="ttk-sub">취소표·예매처·관람 연령·회차·가격을 안내해 드려요.</p>
+  <div class="ttk-chips">
+    <button type="button" data-q="취소표 있어요?">취소표 있어요?</button>
+    <button type="button" data-q="예매는 어디서 해요?">예매처</button>
+    <button type="button" data-q="몇 살부터 볼 수 있어요?">관람 연령</button>
+    <button type="button" data-q="공연 시간 알려주세요">회차 시간</button>
+  </div>
+  <form>
+    <input type="text" maxlength="300" placeholder="예) 하츄핑 취소표 있어요?" aria-label="질문" required>
+    <button type="submit">질문</button>
+  </form>
+  <div class="ttk-answer" role="status" aria-live="polite"></div>
+  <p class="ttk-note">자동 안내라 틀릴 수 있어요. 예매·결제는 각 작품의 공식 예매처에서 직접 해 주세요. 대리예매·양도는 안내하지 않습니다.</p>
+  <script>
+  (function () {
+    var FAQ_URL = 'https://pjh-macmini.tailbf4fc5.ts.net:8443/ttk-faq'; // Tailscale Funnel (도메인 생기면 Cloudflare 주소로 교체)
+    var root = document.getElementById('ttk-faq');
+    var form = root.querySelector('form');
+    var input = root.querySelector('input');
+    var btn = form.querySelector('button');
+    var out = root.querySelector('.ttk-answer');
+    var uid = 'web-' + Math.random().toString(36).slice(2, 10);
+
+    function show(text, isErr) {
+      out.textContent = text;
+      out.className = 'ttk-answer' + (isErr ? ' ttk-err' : '');
+      out.style.display = 'block';
+    }
+
+    function ask(q) {
+      q = String(q || '').trim().slice(0, 300);
+      if (!q) return;
+      btn.disabled = true;
+      show('답변을 찾고 있어요… (최대 30초)', false);
+      var ctrl = window.AbortController ? new AbortController() : null;
+      var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 35000);
+      fetch(FAQ_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: q, userId: uid }),
+        signal: ctrl ? ctrl.signal : undefined
+      }).then(function (res) {
+        return res.json().catch(function () { return {}; }).then(function (data) {
+          if (res.status === 429) return show(data.reply || '질문이 너무 많아요. 1분 뒤에 다시 물어봐 주세요.', true);
+          if (!res.ok || !data.reply) throw new Error('bad_response');
+          show(data.reply, false);
+        });
+      }).catch(function () {
+        show('지금은 답변을 가져오지 못했어요. 잠시 뒤 다시 시도하거나 인스타그램 @secretpjw DM 으로 물어봐 주세요.', true);
+      }).then(function () {
+        clearTimeout(timer);
+        btn.disabled = false;
+      });
+    }
+
+    form.addEventListener('submit', function (e) { e.preventDefault(); ask(input.value); });
+    root.querySelectorAll('.ttk-chips button').forEach(function (b) {
+      b.addEventListener('click', function () { input.value = b.getAttribute('data-q'); ask(input.value); });
+    });
+  })();
+  </script>
+</section>
 </body>
 </html>
