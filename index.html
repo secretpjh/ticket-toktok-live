@@ -400,14 +400,14 @@
   </div>
 
   <script>
-    const UPDATED_AT = "12/31(목) 11:10 기준";
+    const UPDATED_AT = "12/31(목) 17:14 기준";
     const RECENT_EVENTS = [
+      { text: "사랑의 하츄핑 1/9(토) 16:30 S석 217→218석(취소표 +1) · 14:00 VIP 48석" },
       { text: "오즈의 크리스마스 12/31(목) 11:30 전석 5→7석(취소표 +2) · 10:00 7석" },
       { text: "오즈의 크리스마스 12/31(목) 10:00 전석 5→7석(취소표 +2) · 11:30 3→5석(취소표 +2)" },
-      { text: "사랑의 하츄핑 1/9(토) 14:00 VIP 48석·R 86석 · 16:30 VIP 63석" },
       { text: "한글용사 아이야 12/27(일) 11:00 VIP 31석 · 14:00 VIP 35석 · 16:30 VIP 35석" },
       { text: "알사탕 12/30(수) 11:00 2석 · 12/29(화) 11:00 4석 — 매진 임박" },
-      { text: "도깨비 호랑이 1/16(토) 11:40 128석 — 1/5 개막 전 예매 중" },
+      { text: "도깨비 호랑이 1/13(수) 10:00 43석 · 11:30 120석 · 1/16(토) 11:40 104석" },
       { text: "넘버블록스 시즌2 1/9(토) 11:00 VIP 33석 — 1/8 개막" }
     ];
 
@@ -470,18 +470,18 @@
         badges: [ { k: "live", t: "LIVE 취소표" }, { k: "soon", t: "1/9 개막" } ],
         url: "https://nol.yanolja.com/ticket/products/26016146",
         btnLabel: "NOL 예매",
-        asof: "12/31 11:10 자동 점검",
+        asof: "12/31 17:14 자동 점검",
         rows: [
           { when: "1/9(토) 14:00", grade: "VIP석", remain: 48 },
           { when: "1/9(토) 14:00", grade: "R석", remain: 86 },
           { when: "1/9(토) 14:00", grade: "S석", remain: 218 },
           { when: "1/9(토) 16:30", grade: "VIP석", remain: 63 },
           { when: "1/9(토) 16:30", grade: "R석", remain: 96 },
-          { when: "1/9(토) 16:30", grade: "S석", remain: 217 },
+          { when: "1/9(토) 16:30", grade: "S석", remain: 218, tag: "취소표 +1" },
           { when: "1/10(일) 11:00", grade: "VIP석", remain: 78 },
           { when: "1/10(일) 11:00", grade: "R석", remain: 96 },
           { when: "1/10(일) 11:00", grade: "S석", remain: 220 },
-          { when: "1/10(일) 14:00", grade: "VIP석", remain: 77 },
+          { when: "1/10(일) 14:00", grade: "VIP석", remain: 75 },
           { when: "1/10(일) 14:00", grade: "R석", remain: 90 },
           { when: "1/10(일) 14:00", grade: "S석", remain: 220 },
           { when: "1/10(일) 16:30", grade: "VIP석", remain: 99 },
@@ -502,16 +502,12 @@
         badges: [ { k: "live", t: "LIVE 취소표" }, { k: "soon", t: "1/5 개막" } ],
         url: "https://booking.naver.com/booking/12/bizes/1421264/items/6781707",
         btnLabel: "네이버 예매",
-        asof: "12/25 20:45 기준",
-        rowNote: "1/5~1/9 개막 주 회차는 아직 잔여석이 잡히지 않아 예매처에서 확인해 주세요.",
+        asof: "12/31 17:14 자동 점검",
+        rowNote: "1/9 회차는 아직 잔여석이 잡히지 않아 예매처에서 확인해 주세요.",
         rows: [
-          { when: "1/13(수) 10:00", grade: "전석", remain: 47 },
-          { when: "1/13(수) 11:30", grade: "전석", remain: 116 },
-          { when: "1/14(목) 10:00", grade: "전석", remain: 140 },
-          { when: "1/14(목) 11:30", grade: "전석", remain: 51 },
-          { when: "1/15(금) 10:00", grade: "전석", remain: 50 },
-          { when: "1/15(금) 11:30", grade: "전석", remain: 140 },
-          { when: "1/16(토) 11:40", grade: "전석", remain: 128 }
+          { when: "1/13(수) 10:00", grade: "전석", remain: 43 },
+          { when: "1/13(수) 11:30", grade: "전석", remain: 120 },
+          { when: "1/16(토) 11:40", grade: "전석", remain: 104 }
         ]
       },
       {
